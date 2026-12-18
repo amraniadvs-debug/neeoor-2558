@@ -1,0 +1,1929 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2,558 Days: Pink & Blue</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-stick: #D81B8A;
+      --blue-stick: #0022CC;
+      --room-beige: #E5D8C1;
+      --room-wall: #EFE6D5;
+      --ink-dark: #231F20;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #DCD0BC;
+      background-image: radial-gradient(#C5B69D 1.2px, transparent 1.2px);
+      background-size: 16px 16px;
+      color: var(--ink-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .font-hand {
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    /* Doodle Frame Container */
+    .flipaclip-frame {
+      background-color: var(--room-wall);
+      border: 3px solid #2B2623;
+      border-radius: 1.5rem;
+      box-shadow: 6px 6px 0px #2B2623;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.08s ease;
+    }
+
+    /* Stage Box */
+    .stage-box {
+      position: relative;
+      width: 100%;
+      background-color: var(--room-beige);
+      border: 2.5px solid #2B2623;
+      border-radius: 1.15rem;
+      overflow: hidden;
+    }
+
+    /* Chunky Tactile Buttons */
+    .doodle-btn {
+      border: 2.5px solid #2B2623;
+      box-shadow: 3px 3px 0px #2B2623;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .doodle-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #2B2623;
+    }
+
+    /* 12fps Idle Wobble */
+    @keyframes flipaWobble {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33% { transform: translateY(-2.5px) rotate(-1deg); }
+      66% { transform: translateY(1.5px) rotate(1deg); }
+    }
+    .flipa-idle {
+      animation: flipaWobble 0.85s steps(2, end) infinite;
+      transform-origin: center bottom;
+    }
+
+    /* Backflip / Jump Chaos Animation */
+    @keyframes stickFlip {
+      0% { transform: translateY(0) rotate(0deg) scale(1); }
+      35% { transform: translateY(-42px) rotate(180deg) scale(1.1); }
+      70% { transform: translateY(-18px) rotate(360deg) scale(1.05); }
+      100% { transform: translateY(0) rotate(360deg) scale(1); }
+    }
+    .do-backflip {
+      animation: stickFlip 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+    }
+
+    /* Screen Shake */
+    @keyframes frameShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-6px, 4px) rotate(-1deg); }
+      40% { transform: translate(6px, -4px) rotate(1deg); }
+      60% { transform: translate(-4px, -3px) rotate(-0.6deg); }
+      80% { transform: translate(4px, 3px) rotate(0.6deg); }
+    }
+    .shake-now {
+      animation: frameShake 0.4s ease-in-out;
+    }
+
+    /* Giant Coke Drop */
+    @keyframes giantCokeDrop {
+      0% { transform: translateY(-180px) rotate(-12deg) scale(0.7); opacity: 0; }
+      65% { transform: translateY(8px) rotate(4deg) scale(1.08); opacity: 1; }
+      82% { transform: translateY(-6px) rotate(-2deg) scale(0.98); opacity: 1; }
+      100% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 1; }
+    }
+    .coke-drop-anim {
+      animation: giantCokeDrop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Speech Bubble Pop */
+    @keyframes bubblePop {
+      0% { transform: scale(0.5); opacity: 0; }
+      75% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .speech-pop {
+      animation: bubblePop 0.22s ease-out forwards;
+    }
+
+    /* Allow text selection inside the final letter */
+    .selectable-text {
+      user-select: text !important;
+      -webkit-user-select: text !important;
+    }
+
+    /* Custom Scrollbar for Letter */
+    .letter-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .letter-scroll::-webkit-scrollbar-track {
+      background: #E5D8C1;
+      border-radius: 999px;
+    }
+    .letter-scroll::-webkit-scrollbar-thumb {
+      background: #2B2623;
+      border-radius: 999px;
+    }
+
+    /* Floating Popups */
+    .pop-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 90;
+      font-family: 'Patrick Hand', cursive;
+      font-weight: bold;
+      animation: floatUpPop 1.25s ease-out forwards;
+    }
+    @keyframes floatUpPop {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.75) rotate(-6deg); }
+      100% { opacity: 0; transform: translate(-50%, -85px) scale(1.3) rotate(8deg); }
+    }
+
+    /* Coke Fizz Shaker & Bubble Playground */
+    @keyframes canShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-6px, 2px) rotate(-8deg); }
+      40% { transform: translate(6px, -3px) rotate(8deg); }
+      60% { transform: translate(-5px, -2px) rotate(-6deg); }
+      80% { transform: translate(5px, 2px) rotate(6deg); }
+    }
+    .coke-shake-anim {
+      animation: canShake 0.24s linear infinite;
+    }
+
+    .fizz-bubble-btn {
+      position: absolute;
+      border: 2.5px solid #2B2623;
+      box-shadow: 2px 2px 0px #2B2623;
+      font-family: 'Patrick Hand', cursive;
+      font-weight: bold;
+      line-height: 1.05;
+      transition: transform 0.1s ease;
+    }
+    .fizz-bubble-btn:active {
+      transform: scale(0.88);
+    }
+  </style>
+</head>
+<body class="p-2 sm:p-4">
+
+  <!-- Main Mobile Doodle Frame -->
+  <main id="main-frame" class="w-full max-w-md flipaclip-frame p-3.5 sm:p-5 flex flex-col justify-between min-h-[92dvh] sm:min-h-[750px]">
+
+    <!-- Top Timeline Header -->
+    <header class="mb-2.5">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-lg bg-[#2B2623] text-[#EFE6D5] font-hand text-sm tracking-wider">
+            Doodle • 12 FPS
+          </span>
+          <span id="scene-indicator" class="font-hand text-lg font-bold text-[#2B2623]">
+            Frame 01
+          </span>
+        </div>
+
+        <button id="sound-btn" onclick="toggleSound()"
+          class="doodle-btn px-2.5 py-1 rounded-xl bg-[#FFFDF8] text-xs font-bold flex items-center gap-1">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-text">SFX ON</span>
+        </button>
+      </div>
+
+      <!-- 7-Frame Filmstrip Scrubber -->
+      <div class="grid grid-cols-7 gap-1 bg-[#D4C7B0] p-1.5 rounded-xl border-2 border-[#2B2623]">
+        <button onclick="goToScene(0)" id="tab-0" class="h-7 rounded-md border border-[#2B2623] bg-[#FFFDF8] font-hand text-[11px] font-bold flex items-center justify-center">1.Room</button>
+        <button onclick="goToScene(1)" id="tab-1" class="h-7 rounded-md border border-[#2B2623] bg-[#E5D8C1] font-hand text-[11px] font-bold flex items-center justify-center">2.Coke</button>
+        <button onclick="goToScene(2)" id="tab-2" class="h-7 rounded-md border border-[#2B2623] bg-[#E5D8C1] font-hand text-[11px] font-bold flex items-center justify-center">3.3AM</button>
+        <button onclick="goToScene(3)" id="tab-3" class="h-7 rounded-md border border-[#2B2623] bg-[#E5D8C1] font-hand text-[11px] font-bold flex items-center justify-center">4.Paint</button>
+        <button onclick="goToScene(4)" id="tab-4" class="h-7 rounded-md border border-[#2B2623] bg-[#E5D8C1] font-hand text-[11px] font-bold flex items-center justify-center">5.Fizz</button>
+        <button onclick="goToScene(5)" id="tab-5" class="h-7 rounded-md border border-[#2B2623] bg-[#E5D8C1] font-hand text-[11px] font-bold flex items-center justify-center">6.Save</button>
+        <button onclick="goToScene(6)" id="tab-6" class="h-7 rounded-md border border-[#2B2623] bg-[#E5D8C1] font-hand text-[11px] font-bold flex items-center justify-center">7.Note</button>
+      </div>
+    </header>
+
+    <!-- Dynamic Interactive Scene Container -->
+    <section id="stage-container" class="flex-1 flex flex-col justify-between">
+      <!-- Rendered dynamically -->
+    </section>
+
+    <!-- Compact Prev / Next Footer Controls -->
+    <footer class="mt-2.5 flex items-center justify-between gap-2">
+      <button onclick="stepScene(-1)"
+        class="doodle-btn px-3.5 py-1.5 rounded-xl bg-[#FFFDF8] font-hand text-lg font-bold text-[#2B2623]">
+        ← Prev
+      </button>
+      <div id="nav-dots" class="flex items-center gap-1.5"></div>
+      <button onclick="stepScene(1)"
+        class="doodle-btn px-3.5 py-1.5 rounded-xl bg-[#FFFDF8] font-hand text-lg font-bold text-[#2B2623]">
+        Next →
+      </button>
+    </footer>
+
+  </main>
+
+  <script>
+    /* ==========================================================================
+       1. SYNTHESIZED WEB AUDIO SOUND ENGINE (Retro Pops, Fizz, Boings, Chimes)
+       ========================================================================== */
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("sound-icon").textContent = soundEnabled ? "🔊" : "🔇";
+      document.getElementById("sound-text").textContent = soundEnabled ? "SFX ON" : "MUTED";
+      if (soundEnabled) playPop(540);
+    }
+
+    function playPop(baseFreq = 440) {
+      if (!soundEnabled) return;
+      initAudio();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(baseFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.65, now + 0.09);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.12);
+    }
+
+    function playBoing() {
+      if (!soundEnabled) return;
+      initAudio();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(190, now);
+      osc.frequency.exponentialRampToValueAtTime(590, now + 0.18);
+      osc.frequency.exponentialRampToValueAtTime(260, now + 0.34);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.37);
+    }
+
+    function playBonk() {
+      if (!soundEnabled) return;
+      initAudio();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(175, now);
+      osc.frequency.exponentialRampToValueAtTime(68, now + 0.22);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    }
+
+    function playClinkFizz() {
+      if (!soundEnabled) return;
+      initAudio();
+      const now = audioCtx.currentTime;
+
+      [1220, 1820].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.02);
+        gain.gain.setValueAtTime(0.13, now + idx * 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.02);
+        osc.stop(now + 0.25);
+      });
+
+      const bufferSize = audioCtx.sampleRate * 0.24;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.09));
+      }
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = 3900;
+
+      const nGain = audioCtx.createGain();
+      nGain.gain.setValueAtTime(0.16, now + 0.04);
+      nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+      noise.connect(filter);
+      filter.connect(nGain);
+      nGain.connect(audioCtx.destination);
+      noise.start(now + 0.04);
+    }
+
+    function playCelebrationChime() {
+      if (!soundEnabled) return;
+      initAudio();
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, i) => {
+        const now = audioCtx.currentTime + i * 0.09;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.36);
+      });
+    }
+
+    /* ==========================================================================
+       2. FLIPACLIP PASTEL BEIGE LIVING ROOM SVG BACKGROUND
+       ========================================================================== */
+    function livingRoomBackgroundSVG() {
+      return `
+        <!-- Pastel Beige Living Room (#E5D8C1) -->
+        <rect x="0" y="0" width="400" height="260" fill="#E5D8C1"/>
+        <!-- Floor -->
+        <polygon points="0,185 110,162 400,192 400,260 0,260" fill="#D9C9AE"/>
+        <line x1="0" y1="185" x2="110" y2="162" stroke="#9C907E" stroke-width="2"/>
+        <line x1="110" y1="162" x2="400" y2="192" stroke="#9C907E" stroke-width="2"/>
+
+        <!-- Left Hallway Doorway with Checkered Tiles -->
+        <polygon points="16,28 78,34 78,168 16,180" fill="#D1C3AC" stroke="#8F8372" stroke-width="2"/>
+        <polygon points="18,150 56,144 76,167 18,178" fill="#C0B29A"/>
+        <line x1="36" y1="147" x2="46" y2="173" stroke="#8F8372" stroke-width="1.5"/>
+        <line x1="18" y1="162" x2="68" y2="156" stroke="#8F8372" stroke-width="1.5"/>
+
+        <!-- Window with Curtains -->
+        <rect x="225" y="26" width="112" height="82" fill="#DCE8EE" stroke="#8F8372" stroke-width="2.5"/>
+        <line x1="281" y1="26" x2="281" y2="108" stroke="#8F8372" stroke-width="2.5"/>
+        <line x1="225" y1="62" x2="281" y2="62" stroke="#8F8372" stroke-width="2.5"/>
+        <!-- Soft Green Curtains -->
+        <path d="M214 22 Q226 65 212 118 L230 118 Q234 65 230 22 Z" fill="#B5C4A1" stroke="#7A8769" stroke-width="1.8"/>
+        <path d="M332 22 Q328 65 332 118 L350 118 Q336 65 348 22 Z" fill="#B5C4A1" stroke="#7A8769" stroke-width="1.8"/>
+
+        <!-- Beige Armchair -->
+        <g transform="translate(105, 96)">
+          <path d="M18 14 Q55 2 92 14 L98 66 L12 66 Z" fill="#D6C2A3" stroke="#8A7960" stroke-width="2"/>
+          <path d="M6 26 Q18 20 26 30 L26 76 L6 72 Z" fill="#C9B391" stroke="#8A7960" stroke-width="2"/>
+          <path d="M84 30 Q94 20 106 26 L106 72 L84 76 Z" fill="#C9B391" stroke="#8A7960" stroke-width="2"/>
+          <rect x="24" y="54" width="62" height="22" rx="4" fill="#DFCCA9" stroke="#8A7960" stroke-width="2"/>
+        </g>
+
+        <!-- Small Round Side Table with Yellow Flowers in Vase -->
+        <g transform="translate(346, 128)">
+          <ellipse cx="22" cy="14" rx="22" ry="7" fill="#C9B391" stroke="#8A7960" stroke-width="1.8"/>
+          <line x1="22" y1="21" x2="22" y2="54" stroke="#8A7960" stroke-width="2.5"/>
+          <line x1="22" y1="54" x2="10" y2="66" stroke="#8A7960" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="22" y1="54" x2="34" y2="66" stroke="#8A7960" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="22" cy="6" rx="6" ry="9" fill="#B5C4A1" stroke="#7A8769" stroke-width="1.5"/>
+          <line x1="20" y1="-2" x2="15" y2="-16" stroke="#6E8259" stroke-width="1.5"/>
+          <line x1="24" y1="-2" x2="29" y2="-15" stroke="#6E8259" stroke-width="1.5"/>
+          <circle cx="15" cy="-17" r="4.2" fill="#F2C94C"/>
+          <circle cx="29" cy="-16" r="4" fill="#FFFDF8"/>
+        </g>
+
+        <!-- Subtle Doodle Watermark Tag -->
+        <text x="14" y="248" font-family="Patrick Hand, cursive" font-size="14" font-weight="bold" fill="#FFFFFF" stroke="#2B2623" stroke-width="0.8">Pink &amp; Blue</text>
+      `;
+    }
+
+    /* ==========================================================================
+       3. SCENE CONTROLLER & CLEANUP
+       ========================================================================== */
+    const TOTAL_SCENES = 7;
+    let currentScene = 0;
+    let gameAnimId = null;
+    const stageContainer = document.getElementById("stage-container");
+    const sceneIndicator = document.getElementById("scene-indicator");
+
+    function stopActiveGame() {
+      if (gameAnimId) {
+        cancelAnimationFrame(gameAnimId);
+        gameAnimId = null;
+      }
+    }
+
+    function updateTabs(idx) {
+      for (let i = 0; i < TOTAL_SCENES; i++) {
+        const tab = document.getElementById(`tab-${i}`);
+        if (!tab) continue;
+        if (i === idx) {
+          tab.classList.remove("bg-[#E5D8C1]", "text-[#2B2623]");
+          tab.classList.add("bg-[#D81B8A]", "text-white");
+        } else {
+          tab.classList.remove("bg-[#D81B8A]", "text-white");
+          tab.classList.add("bg-[#E5D8C1]", "text-[#2B2623]");
+        }
+      }
+
+      const dots = document.getElementById("nav-dots");
+      if (dots) {
+        dots.innerHTML = Array.from({ length: TOTAL_SCENES }, (_, i) => `
+          <button onclick="goToScene(${i})" aria-label="Go to frame ${i + 1}"
+            class="h-2.5 rounded-full border border-[#2B2623] transition-all ${
+              i === idx ? "w-5 bg-[#D81B8A]" : "w-2.5 bg-[#E5D8C1]"
+            }"></button>
+        `).join("");
+      }
+    }
+
+    function stepScene(delta) {
+      const next = (currentScene + delta + TOTAL_SCENES) % TOTAL_SCENES;
+      goToScene(next);
+    }
+
+    function goToScene(idx) {
+      stopActiveGame();
+      currentScene = idx;
+      updateTabs(idx);
+      playPop(390 + idx * 55);
+
+      if (idx === 0) renderScene1InteractiveRoom();
+      else if (idx === 1) renderScene2CokeGame();
+      else if (idx === 2) renderScene3Texting();
+      else if (idx === 3) renderScene4DoodlePad();
+      else if (idx === 4) renderScene5CokeFizzShaker();
+      else if (idx === 5) renderScene6RescueMission();
+      else if (idx === 6) renderScene7FinalLetter();
+    }
+
+    /* ==========================================================================
+       FRAME 01: INTERACTIVE LIVING ROOM + POKE STICK FIGURES + RANDOM CHAOS
+       ========================================================================== */
+    const PINK_QUOTES = [
+      "bro what are we eating??",
+      "need an ice cold coke rn 🥤",
+      "2,558 days and i'm still the prettier one",
+      "stop poking me dummy 😭",
+      "let's try a new restaurant tonight",
+      "7 years of tolerating u 💀❤️",
+      "where is my yarn & paintbrush"
+    ];
+
+    const BLUE_QUOTES = [
+      "2,558 days and u still haven't beaten me in being funny",
+      "stop overthinking dummy ❤️",
+      "bro i'm starving let's go eat",
+      "7 years of surviving ur chaos 💀",
+      "coke first, food second",
+      "still obsessed with u after 84 months",
+      "ok but i'm definitely funnier"
+    ];
+
+    let pinkQuoteIdx = 0;
+    let blueQuoteIdx = 0;
+    let chaosCount = 0;
+
+    function renderScene1InteractiveRoom() {
+      sceneIndicator.textContent = "Frame 01 • Living Room";
+      stageContainer.innerHTML = `
+        <div class="flex-1 flex flex-col justify-between">
+          <!-- Interactive Living Room Stage -->
+          <div class="stage-box relative">
+            <!-- Speech Bubble Overlay -->
+            <div id="room-speech-bubble" class="hidden absolute top-2.5 left-1/2 -translate-x-1/2 z-20 max-w-[88%] px-3.5 py-1.5 rounded-2xl bg-[#FFFDF8] border-2 border-[#2B2623] shadow-[3px_3px_0px_#2B2623] font-hand text-lg font-bold text-center speech-pop">
+              bro what are we eating
+            </div>
+
+            <!-- Giant Coke Drop Overlay -->
+            <div id="giant-coke-prop" class="hidden absolute bottom-6 right-10 z-20 pointer-events-none">
+              <svg width="56" height="86" viewBox="0 0 56 86">
+                <rect x="4" y="6" width="48" height="74" rx="10" fill="#E51937" stroke="#2B2623" stroke-width="3.5"/>
+                <rect x="8" y="2" width="40" height="6" rx="3" fill="#D0D5DD" stroke="#2B2623" stroke-width="2.5"/>
+                <path d="M10 44 Q28 30 46 44" stroke="#FFFFFF" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                <text x="28" y="64" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="15" font-weight="bold" fill="#FFFFFF">COKE</text>
+              </svg>
+            </div>
+
+            <svg viewBox="0 0 400 260" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+              ${livingRoomBackgroundSVG()}
+
+              <!-- Handwritten "You" above Pink Stick Figure -->
+              <text x="118" y="54" font-family="Patrick Hand, cursive" font-size="26" font-weight="bold" fill="#D81B8A" transform="rotate(-8 118 54)">You</text>
+
+              <!-- Tappable Pink Stick Figure (Neeoor) -->
+              <g id="pink-stick-actor" onclick="pokeStickFigure('pink', event)" class="cursor-pointer">
+                <!-- Invisible large hit area for easy mobile tap -->
+                <rect x="85" y="55" width="75" height="175" fill="transparent"/>
+                <g class="flipa-idle" stroke="#D81B8A" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                  <circle cx="122" cy="86" r="22"/>
+                  <line x1="122" y1="108" x2="122" y2="168"/>
+                  <path d="M122 114 Q104 142 106 168"/>
+                  <path d="M122 114 Q138 142 136 166"/>
+                  <path d="M122 168 L110 222"/>
+                  <path d="M122 168 L132 224"/>
+                </g>
+              </g>
+
+              <!-- Handwritten "Me" above Blue Stick Figure -->
+              <text x="208" y="44" font-family="Patrick Hand, cursive" font-size="26" font-weight="bold" fill="#0022CC" transform="rotate(6 208 44)">Me</text>
+
+              <!-- Tappable Blue Stick Figure (Rafey) -->
+              <g id="blue-stick-actor" onclick="pokeStickFigure('blue', event)" class="cursor-pointer">
+                <rect x="180" y="45" width="75" height="185" fill="transparent"/>
+                <g class="flipa-idle" stroke="#0022CC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                  <circle cx="216" cy="74" r="24"/>
+                  <line x1="216" y1="98" x2="216" y2="164"/>
+                  <path d="M216 105 Q196 136 198 164"/>
+                  <path d="M216 105 Q234 136 232 162"/>
+                  <path d="M216 164 L204 224"/>
+                  <path d="M216 164 L226 226"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="text-center my-2.5 space-y-1">
+            <h1 class="font-hand text-4xl sm:text-5xl font-bold text-[#2B2623] leading-none">
+              2,558 Days: <span class="text-[#D81B8A]">Pink</span> & <span class="text-[#0022CC]">Blue</span>
+            </h1>
+            <p class="text-xs font-semibold text-[#5A524C]">
+              Tap Pink or Blue to poke us • Hit RANDOM CHAOS below 👇
+            </p>
+          </div>
+
+          <!-- Interactive Chaos + Next Buttons -->
+          <div class="space-y-2">
+            <button onclick="triggerRandomChaos()"
+              class="doodle-btn w-full py-3 px-4 rounded-2xl bg-[#F2C94C] text-[#2B2623] font-hand text-2xl font-bold flex items-center justify-center gap-2">
+              <span>⚡ RANDOM CHAOS ⚡</span>
+            </button>
+
+            <button onclick="goToScene(1)"
+              class="doodle-btn w-full py-3.5 px-5 rounded-2xl bg-[#D81B8A] text-white font-hand text-2xl font-bold tracking-wide flex items-center justify-center gap-2">
+              <span>Play Mini-Game: Catch the Coke ▶</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function pokeStickFigure(who, ev) {
+      playBoing();
+      const bubble = document.getElementById("room-speech-bubble");
+      const actor = document.getElementById(who === "pink" ? "pink-stick-actor" : "blue-stick-actor");
+
+      if (actor) {
+        actor.classList.remove("do-backflip");
+        void actor.offsetWidth;
+        actor.classList.add("do-backflip");
+      }
+
+      if (bubble) {
+        bubble.classList.remove("hidden", "speech-pop", "text-[#D81B8A]", "text-[#0022CC]");
+        void bubble.offsetWidth;
+        if (who === "pink") {
+          bubble.textContent = `Neeoor: "${PINK_QUOTES[pinkQuoteIdx % PINK_QUOTES.length]}"`;
+          bubble.classList.add("text-[#D81B8A]", "speech-pop");
+          pinkQuoteIdx++;
+        } else {
+          bubble.textContent = `Me: "${BLUE_QUOTES[blueQuoteIdx % BLUE_QUOTES.length]}"`;
+          bubble.classList.add("text-[#0022CC]", "speech-pop");
+          blueQuoteIdx++;
+        }
+      }
+
+      const cx = ev ? ev.clientX : window.innerWidth / 2;
+      const cy = ev ? ev.clientY : window.innerHeight * 0.4;
+      spawnDoodleBurst(cx, cy, 8, who === "pink" ? "💗" : "💙");
+    }
+
+    function triggerRandomChaos() {
+      chaosCount++;
+      const mode = chaosCount % 4;
+      const frame = document.getElementById("main-frame");
+      const pink = document.getElementById("pink-stick-actor");
+      const blue = document.getElementById("blue-stick-actor");
+      const cokeProp = document.getElementById("giant-coke-prop");
+      const bubble = document.getElementById("room-speech-bubble");
+
+      // Screen shake
+      if (frame) {
+        frame.classList.remove("shake-now");
+        void frame.offsetWidth;
+        frame.classList.add("shake-now");
+      }
+
+      if (mode === 1) {
+        // Giant Coke drops from ceiling!
+        playClinkFizz();
+        if (cokeProp) {
+          cokeProp.classList.remove("hidden", "coke-drop-anim");
+          void cokeProp.offsetWidth;
+          cokeProp.classList.add("coke-drop-anim");
+        }
+        if (bubble) {
+          bubble.classList.remove("hidden", "speech-pop", "text-[#0022CC]");
+          bubble.classList.add("text-[#E51937]", "speech-pop");
+          bubble.textContent = "EMERGENCY COKE DROP INCOMING 🥤🚨";
+        }
+        spawnDoodleBurst(window.innerWidth / 2, window.innerHeight * 0.45, 16, "🥤");
+      } else if (mode === 2) {
+        // Double synchronized backflip!
+        playBoing();
+        [pink, blue].forEach(el => {
+          if (el) {
+            el.classList.remove("do-backflip");
+            void el.offsetWidth;
+            el.classList.add("do-backflip");
+          }
+        });
+        if (bubble) {
+          bubble.classList.remove("hidden", "speech-pop", "text-[#0022CC]");
+          bubble.classList.add("text-[#D81B8A]", "speech-pop");
+          bubble.textContent = "SYNCHRONIZED 7-YEAR BACKFLIP 🤸‍♂️🤸‍♀️";
+        }
+        spawnDoodleBurst(window.innerWidth / 2, window.innerHeight * 0.4, 18);
+      } else if (mode === 3) {
+        // Heart & Dark Humor Explosion
+        playCelebrationChime();
+        if (bubble) {
+          bubble.classList.remove("hidden", "speech-pop", "text-[#D81B8A]");
+          bubble.classList.add("text-[#0022CC]", "speech-pop");
+          bubble.textContent = "7 YEARS AND STILL ZERO BRAINCELLS SHARED 💀❤️";
+        }
+        spawnDoodleBurst(window.innerWidth / 2, window.innerHeight * 0.35, 24);
+      } else {
+        // Rapid alternating poke
+        pokeStickFigure(Math.random() > 0.5 ? "pink" : "blue");
+      }
+    }
+
+    /* ==========================================================================
+       FRAME 02: PLAYABLE ARCADE MINI-GAME — "CATCH THE COKE & DODGE OVERTHINKING"
+       ========================================================================== */
+    let bestCokeScore = 0;
+
+    function renderScene2CokeGame() {
+      sceneIndicator.textContent = "Frame 02 • Arcade";
+      stageContainer.innerHTML = `
+        <div class="flex-1 flex flex-col justify-between">
+          <!-- Score & Timer HUD -->
+          <div class="flex items-center justify-between gap-2 bg-[#FFFDF8] border-2 border-[#2B2623] rounded-2xl px-3 py-2 mb-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase text-[#6E655F] block">Score (Goal: 100)</span>
+              <span id="game-score" class="font-hand text-2xl font-bold text-[#D81B8A]">0 pts</span>
+            </div>
+            <div class="text-center">
+              <span class="text-[11px] font-bold uppercase text-[#6E655F] block">Time Left</span>
+              <span id="game-timer" class="font-hand text-2xl font-bold text-[#0022CC]">15.0s</span>
+            </div>
+            <div class="text-right">
+              <span class="text-[11px] font-bold uppercase text-[#6E655F] block">Best</span>
+              <span id="game-best" class="font-hand text-2xl font-bold text-[#2B2623]">${bestCokeScore}</span>
+            </div>
+          </div>
+
+          <!-- Playable HTML5 Game Canvas -->
+          <div class="stage-box flex-1 min-h-[270px] relative touch-none">
+            <canvas id="coke-game-canvas" class="w-full h-full block"></canvas>
+
+            <!-- Start / Result Overlay -->
+            <div id="game-overlay" class="absolute inset-0 bg-[#EFE6D5]/92 flex flex-col items-center justify-center p-4 text-center">
+              <h2 id="game-overlay-title" class="font-hand text-3xl font-bold text-[#2B2623] mb-1">
+                Catch the Coke & Hobbies! 🥤
+              </h2>
+              <p id="game-overlay-desc" class="text-xs text-[#4A433E] mb-3 max-w-xs leading-relaxed">
+                Slide your finger left/right to move <strong>Pink (Neeoor)</strong>!<br/>
+                Catch <span class="text-[#E51937] font-bold">Coke (+10)</span>, <span class="text-[#D81B8A] font-bold">Paint & Yarn (+15)</span>.<br/>
+                Dodge <span class="font-bold">3AM Overthinking Clouds (-15)</span>!
+              </p>
+              <button onclick="startCokeArcadeGame()"
+                class="doodle-btn px-6 py-3 rounded-2xl bg-[#E51937] text-white font-hand text-2xl font-bold">
+                Start Game ▶
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom Controls (Always accessible Skip / Next) -->
+          <div id="game-bottom-bar" class="mt-2.5 grid grid-cols-2 gap-2">
+            <button onclick="startCokeArcadeGame()"
+              class="doodle-btn py-2.5 rounded-2xl bg-[#EAE0CE] text-[#2B2623] font-hand text-xl font-bold">
+              Restart ↺
+            </button>
+            <button onclick="goToScene(2)"
+              class="doodle-btn py-2.5 rounded-2xl bg-[#0022CC] text-white font-hand text-xl font-bold">
+              Skip to 3AM Texts ▶
+            </button>
+          </div>
+        </div>
+      `;
+
+      // Draw static preview frame on canvas
+      const canvas = document.getElementById("coke-game-canvas");
+      if (canvas) {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width;
+        canvas.height = Math.max(270, rect.height);
+        drawArcadeScene(canvas.getContext("2d"), canvas.width, canvas.height, canvas.width / 2, [], 0);
+      }
+    }
+
+    function startCokeArcadeGame() {
+      stopActiveGame();
+      playPop(520);
+
+      const overlay = document.getElementById("game-overlay");
+      if (overlay) overlay.classList.add("hidden");
+
+      const canvas = document.getElementById("coke-game-canvas");
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = Math.max(270, rect.height);
+      const ctx = canvas.getContext("2d");
+
+      let playerX = canvas.width / 2;
+      let score = 0;
+      let timeLeft = 15.0;
+      let lastTime = performance.now();
+      let spawnTimer = 0;
+      let items = [];
+      let popups = [];
+      let won = false;
+
+      // Touch & Mouse horizontal drag control
+      function updatePlayerPos(clientX) {
+        const r = canvas.getBoundingClientRect();
+        const x = clientX - r.left;
+        playerX = Math.max(28, Math.min(canvas.width - 28, x));
+      }
+
+      canvas.ontouchstart = (e) => { e.preventDefault(); updatePlayerPos(e.touches[0].clientX); };
+      canvas.ontouchmove = (e) => { e.preventDefault(); updatePlayerPos(e.touches[0].clientX); };
+      canvas.onmousemove = (e) => { if (e.buttons === 1) updatePlayerPos(e.clientX); };
+      canvas.onmousedown = (e) => { updatePlayerPos(e.clientX); };
+
+      const ITEM_TYPES = [
+        { type: "coke", points: 10, label: "+10 🥤", color: "#E51937", weight: 4 },
+        { type: "paint", points: 15, label: "+15 🎨", color: "#D81B8A", weight: 2 },
+        { type: "yarn", points: 15, label: "+15 🧶", color: "#0022CC", weight: 2 },
+        { type: "cloud", points: -15, label: "-15 ☁️", color: "#4A433E", weight: 3 },
+        { type: "badfood", points: -15, label: "-15 🤢", color: "#6E8259", weight: 2 }
+      ];
+
+      function spawnItem() {
+        const pool = [];
+        ITEM_TYPES.forEach(t => {
+          for (let i = 0; i < t.weight; i++) pool.push(t);
+        });
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        items.push({
+          ...chosen,
+          x: 28 + Math.random() * (canvas.width - 56),
+          y: -25,
+          vy: 145 + Math.random() * 115,
+          wobble: Math.random() * Math.PI * 2
+        });
+      }
+
+      function loop(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        timeLeft = Math.max(0, timeLeft - dt);
+        spawnTimer += dt;
+        if (spawnTimer >= 0.48) {
+          spawnTimer = 0;
+          spawnItem();
+        }
+
+        // Update items
+        const catchY = canvas.height - 62;
+        for (let i = items.length - 1; i >= 0; i--) {
+          const it = items[i];
+          it.y += it.vy * dt;
+          it.wobble += dt * 5;
+
+          // Collision with Pink Stick Figure
+          if (Math.abs(it.x - playerX) < 34 && Math.abs(it.y - catchY) < 32) {
+            score = Math.max(0, score + it.points);
+            if (it.points > 0) {
+              if (it.type === "coke") playClinkFizz();
+              else playPop(640);
+            } else {
+              playBonk();
+            }
+            popups.push({ text: it.label, x: it.x, y: it.y - 10, color: it.color, life: 0.7 });
+            items.splice(i, 1);
+            continue;
+          }
+
+          if (it.y > canvas.height + 30) {
+            items.splice(i, 1);
+          }
+        }
+
+        // Update floating score popups
+        for (let i = popups.length - 1; i >= 0; i--) {
+          popups[i].y -= 35 * dt;
+          popups[i].life -= dt;
+          if (popups[i].life <= 0) popups.splice(i, 1);
+        }
+
+        // Update HUD
+        const scoreEl = document.getElementById("game-score");
+        const timerEl = document.getElementById("game-timer");
+        if (scoreEl) scoreEl.textContent = `${score} pts`;
+        if (timerEl) timerEl.textContent = `${timeLeft.toFixed(1)}s`;
+
+        drawArcadeScene(ctx, canvas.width, canvas.height, playerX, items, now / 1000, popups);
+
+        // Win / End condition (100 pts OR 15 seconds survived)
+        if (score >= 100 || timeLeft <= 0) {
+          won = true;
+          if (score > bestCokeScore) bestCokeScore = score;
+          const bestEl = document.getElementById("game-best");
+          if (bestEl) bestEl.textContent = bestCokeScore;
+
+          playCelebrationChime();
+          spawnDoodleBurst(window.innerWidth / 2, window.innerHeight * 0.45, 16);
+
+          if (overlay) {
+            overlay.classList.remove("hidden");
+            document.getElementById("game-overlay-title").textContent =
+              score >= 100 ? `100+ PTS! COKE QUEEN 🥤👑` : `SURVIVED! Score: ${score} pts 🎉`;
+            document.getElementById("game-overlay-desc").innerHTML =
+              `Neeoor dodged the 3 AM overthinking like a pro.<br/>Play again to beat your high score or head to the 3 AM chat!`;
+            overlay.querySelector("button").textContent = "Play Again ↺";
+          }
+
+          const bottomBar = document.getElementById("game-bottom-bar");
+          if (bottomBar) {
+            bottomBar.innerHTML = `
+              <button onclick="startCokeArcadeGame()"
+                class="doodle-btn py-3 rounded-2xl bg-[#F2C94C] text-[#2B2623] font-hand text-xl font-bold">
+                Replay Game ↺
+              </button>
+              <button onclick="goToScene(2)"
+                class="doodle-btn py-3 rounded-2xl bg-[#D81B8A] text-white font-hand text-xl font-bold">
+                Next: 3 AM Texts ▶
+              </button>
+            `;
+          }
+          return;
+        }
+
+        gameAnimId = requestAnimationFrame(loop);
+      }
+
+      gameAnimId = requestAnimationFrame(loop);
+    }
+
+    function drawArcadeScene(ctx, w, h, playerX, items, timeSec, popups = []) {
+      // Pastel beige living room floor background
+      ctx.fillStyle = "#E5D8C1";
+      ctx.fillRect(0, 0, w, h);
+
+      // Simple pencil window & floor line
+      ctx.strokeStyle = "#9C907E";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(w * 0.56, 22, w * 0.34, 68);
+      ctx.beginPath();
+      ctx.moveTo(w * 0.73, 22);
+      ctx.lineTo(w * 0.73, 90);
+      ctx.stroke();
+
+      ctx.fillStyle = "#D9C9AE";
+      ctx.fillRect(0, h - 42, w, 42);
+      ctx.beginPath();
+      ctx.moveTo(0, h - 42);
+      ctx.lineTo(w, h - 42);
+      ctx.stroke();
+
+      // Draw Falling Items
+      items.forEach(it => {
+        ctx.save();
+        ctx.translate(it.x, it.y);
+        ctx.rotate(Math.sin(it.wobble) * 0.14);
+
+        if (it.type === "coke") {
+          // Red Coke Can
+          ctx.fillStyle = "#E51937";
+          ctx.strokeStyle = "#2B2623";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.roundRect(-11, -17, 22, 34, 4);
+          ctx.fill();
+          ctx.stroke();
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-7, 0);
+          ctx.quadraticCurveTo(0, -6, 7, 0);
+          ctx.stroke();
+        } else if (it.type === "paint") {
+          // Mini Paint Palette
+          ctx.fillStyle = "#FFFDF8";
+          ctx.strokeStyle = "#2B2623";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 16, 12, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ["#D81B8A", "#0022CC", "#F2C94C"].forEach((c, idx) => {
+            ctx.fillStyle = c;
+            ctx.beginPath();
+            ctx.arc(-7 + idx * 7, -2, 3, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        } else if (it.type === "yarn") {
+          // Ball of Yarn
+          ctx.fillStyle = "#D81B8A";
+          ctx.strokeStyle = "#2B2623";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(0, 0, 13, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(-8, -5); ctx.lineTo(8, 5);
+          ctx.moveTo(-5, 8); ctx.lineTo(6, -7);
+          ctx.stroke();
+        } else if (it.type === "cloud") {
+          // 3AM Overthinking Cloud
+          ctx.fillStyle = "#5A524C";
+          ctx.strokeStyle = "#2B2623";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(-8, 2, 10, 0, Math.PI * 2);
+          ctx.arc(6, 2, 11, 0, Math.PI * 2);
+          ctx.arc(0, -5, 11, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#FFFDF8";
+          ctx.font = "bold 10px 'Patrick Hand', cursive";
+          ctx.textAlign = "center";
+          ctx.fillText("3AM", 0, 4);
+        } else {
+          // Bad Restaurant Sign
+          ctx.fillStyle = "#B5C4A1";
+          ctx.strokeStyle = "#2B2623";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(-15, -12, 30, 24, 5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#2B2623";
+          ctx.font = "bold 11px 'Patrick Hand', cursive";
+          ctx.textAlign = "center";
+          ctx.fillText("MID", 0, 4);
+        }
+        ctx.restore();
+      });
+
+      // Draw Controllable Pink Stick Figure (Neeoor) with arms up ready to catch!
+      const bob = Math.sin(timeSec * 12) * 2;
+      const baseY = h - 18 + bob;
+      ctx.strokeStyle = "#D81B8A";
+      ctx.lineWidth = 6.5;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      ctx.beginPath();
+      // Head
+      ctx.arc(playerX, baseY - 68, 15, 0, Math.PI * 2);
+      // Torso
+      ctx.moveTo(playerX, baseY - 53);
+      ctx.lineTo(playerX, baseY - 22);
+      // Arms raised to catch!
+      ctx.moveTo(playerX, baseY - 46);
+      ctx.lineTo(playerX - 18, baseY - 62);
+      ctx.moveTo(playerX, baseY - 46);
+      ctx.lineTo(playerX + 18, baseY - 62);
+      // Legs
+      ctx.moveTo(playerX, baseY - 22);
+      ctx.lineTo(playerX - 11, baseY);
+      ctx.moveTo(playerX, baseY - 22);
+      ctx.lineTo(playerX + 11, baseY);
+      ctx.stroke();
+
+      // Score popups
+      popups.forEach(p => {
+        ctx.fillStyle = p.color;
+        ctx.font = "bold 18px 'Patrick Hand', cursive";
+        ctx.textAlign = "center";
+        ctx.fillText(p.text, p.x, p.y);
+      });
+    }
+
+    /* ==========================================================================
+       FRAME 03: CHAOTIC 3 AM TEXTING & DARK HUMOR SPAM
+       ========================================================================== */
+    const CHAOTIC_TEXTS = [
+      { sender: "blue", text: "bro go to sleep it's 3:14 am" },
+      { sender: "pink", text: "no u go to sleep" },
+      { sender: "blue", text: "what if we both just vanish into the mountains tomorrow 💀" },
+      { sender: "pink", text: "hahahaha honestly valid, pack the coke" },
+      { sender: "blue", text: "ok wait i have one more random dark joke" },
+      { sender: "pink", text: "bro ur humor is broken 😭" },
+      { sender: "blue", text: "yet u stayed for 2,558 days ❤️" },
+      { sender: "pink", text: "7 years of pure chaos & zero regrets 💗" }
+    ];
+    let textStep = 0;
+
+    function renderScene3Texting() {
+      textStep = 0;
+      sceneIndicator.textContent = "Frame 03 • 3 AM Chaos";
+      stageContainer.innerHTML = `
+        <div class="flex-1 flex flex-col justify-between">
+          <!-- Stick Figures Texting Across Split Screen -->
+          <div class="stage-box">
+            <svg viewBox="0 0 400 185" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+              <!-- Left Night Room (Pink / Neeoor) -->
+              <rect x="0" y="0" width="198" height="185" fill="#E5D8C1"/>
+              <text x="14" y="26" font-family="Patrick Hand, cursive" font-size="19" font-weight="bold" fill="#D81B8A">Neeoor (3:14 AM)</text>
+              <g class="flipa-idle" stroke="#D81B8A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <circle cx="78" cy="68" r="19"/>
+                <line x1="78" y1="87" x2="78" y2="136"/>
+                <polyline points="78,98 104,112 118,102"/>
+                <polyline points="78,136 64,172"/>
+                <polyline points="78,136 92,172"/>
+              </g>
+              <rect x="114" y="88" width="12" height="19" rx="2" fill="#2B2623"/>
+
+              <!-- Divider -->
+              <line x1="200" y1="0" x2="200" y2="185" stroke="#2B2623" stroke-width="3" stroke-dasharray="6 4"/>
+
+              <!-- Right Night Room (Blue / Rafey) -->
+              <rect x="202" y="0" width="198" height="185" fill="#DDD0BA"/>
+              <text x="276" y="26" font-family="Patrick Hand, cursive" font-size="19" font-weight="bold" fill="#0022CC">Me (3:14 AM)</text>
+              <g class="flipa-idle" stroke="#0022CC" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <circle cx="322" cy="64" r="21"/>
+                <line x1="322" y1="85" x2="322" y2="136"/>
+                <polyline points="322,96 294,110 280,100"/>
+                <polyline points="322,136 308,174"/>
+                <polyline points="322,136 336,174"/>
+              </g>
+              <rect x="272" y="86" width="12" height="19" rx="2" fill="#2B2623"/>
+            </svg>
+          </div>
+
+          <!-- Chat Feed & Meter -->
+          <div class="my-2 flex-1 flex flex-col justify-between bg-[#FFFDF8] border-2 border-[#2B2623] rounded-2xl p-3">
+            <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+              <span>3 AM Unhinged Meter</span>
+              <span id="text-counter" class="text-[#D81B8A]">0 / 8 texts</span>
+            </div>
+            <div class="w-full h-2.5 bg-[#E5D8C1] rounded-full border border-[#2B2623] overflow-hidden mb-2">
+              <div id="text-meter-bar" class="h-full bg-[#D81B8A] transition-all duration-150" style="width: 0%;"></div>
+            </div>
+
+            <div id="chat-log" class="flex-1 max-h-[145px] overflow-y-auto space-y-1.5 pr-1">
+              <p class="text-center text-xs text-[#6E655F] italic py-5">Tap rapidly to spam 3 AM texts 👇</p>
+            </div>
+          </div>
+
+          <div id="scene3-controls">
+            <button onclick="sendChaoticText()"
+              class="doodle-btn w-full py-3.5 px-5 rounded-2xl bg-[#0022CC] text-white font-hand text-2xl font-bold flex items-center justify-center gap-2">
+              <span>Spam 3 AM Text 💬</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function sendChaoticText() {
+      if (textStep >= CHAOTIC_TEXTS.length) return;
+      const msg = CHAOTIC_TEXTS[textStep];
+      textStep++;
+
+      playPop(msg.sender === "pink" ? 580 : 420);
+      spawnDoodleBurst(window.innerWidth / 2, window.innerHeight * 0.55, 5, msg.sender === "pink" ? "💗" : "💙");
+
+      const chatLog = document.getElementById("chat-log");
+      if (textStep === 1) chatLog.innerHTML = "";
+
+      const bubble = document.createElement("div");
+      const isPink = msg.sender === "pink";
+      bubble.className = `px-3 py-1.5 rounded-xl border-2 border-[#2B2623] font-hand text-base max-w-[84%] speech-pop ${
+        isPink
+          ? "bg-[#FCE4F1] text-[#D81B8A] mr-auto"
+          : "bg-[#E3E9FF] text-[#0022CC] ml-auto text-right"
+      }`;
+      bubble.textContent = msg.text;
+      chatLog.appendChild(bubble);
+      chatLog.scrollTop = chatLog.scrollHeight;
+
+      document.getElementById("text-counter").textContent = `${textStep} / ${CHAOTIC_TEXTS.length} texts`;
+      document.getElementById("text-meter-bar").style.width = `${Math.round((textStep / CHAOTIC_TEXTS.length) * 100)}%`;
+
+      if (textStep >= CHAOTIC_TEXTS.length) {
+        document.getElementById("scene3-controls").innerHTML = `
+          <button onclick="goToScene(3)"
+            class="doodle-btn w-full py-3.5 px-5 rounded-2xl bg-[#D81B8A] text-white font-hand text-2xl font-bold flex items-center justify-center gap-2">
+            <span>Next: Finger-Paint & Stamp Pad 🎨 ▶</span>
+          </button>
+        `;
+      }
+    }
+
+    /* ==========================================================================
+       FRAME 04: INTERACTIVE FINGER-PAINT & STICK-FIGURE STAMP PAD
+       ========================================================================== */
+    let brushColor = "#D81B8A";
+    let isDrawing = false;
+
+    function renderScene4DoodlePad() {
+      sceneIndicator.textContent = "Frame 04 • Finger Paint";
+      stageContainer.innerHTML = `
+        <div class="flex-1 flex flex-col justify-between">
+          <div class="text-center mb-1">
+            <h2 class="font-hand text-2xl font-bold text-[#2B2623]">
+              Neeoor's Finger-Paint & Stamp Pad 🎨
+            </h2>
+            <p class="text-xs text-[#5A524C]">
+              Draw with your finger or stamp Pink, Blue & Hearts anywhere!
+            </p>
+          </div>
+
+          <!-- Touch Drawing Canvas -->
+          <div class="stage-box flex-1 min-h-[235px] touch-none">
+            <canvas id="doodle-canvas" class="w-full h-full block cursor-crosshair"></canvas>
+          </div>
+
+          <!-- Color Swatches + Stamp Buttons -->
+          <div class="my-2 bg-[#FFFDF8] border-2 border-[#2B2623] rounded-2xl p-2 space-y-2">
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1.5">
+                <button onclick="setBrush('#D81B8A', this)" class="brush-swatch w-7 h-7 rounded-full bg-[#D81B8A] border-2 border-[#2B2623] scale-110"></button>
+                <button onclick="setBrush('#0022CC', this)" class="brush-swatch w-7 h-7 rounded-full bg-[#0022CC] border-2 border-[#2B2623]"></button>
+                <button onclick="setBrush('#E51937', this)" class="brush-swatch w-7 h-7 rounded-full bg-[#E51937] border-2 border-[#2B2623]"></button>
+                <button onclick="setBrush('#F2C94C', this)" class="brush-swatch w-7 h-7 rounded-full bg-[#F2C94C] border-2 border-[#2B2623]"></button>
+                <button onclick="setBrush('#27AE60', this)" class="brush-swatch w-7 h-7 rounded-full bg-[#27AE60] border-2 border-[#2B2623]"></button>
+              </div>
+              <button onclick="resetDoodleCanvas()" class="px-2.5 py-1 rounded-xl bg-[#E5D8C1] border border-[#2B2623] font-hand text-sm font-bold">
+                Clear ↺
+              </button>
+            </div>
+
+            <!-- Fun Stick-Figure & Heart Stamps -->
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="stampRandomOnCanvas('pink')" class="py-1 rounded-xl bg-[#FCE4F1] border border-[#2B2623] font-hand text-sm font-bold text-[#D81B8A]">
+                + Stamp Pink
+              </button>
+              <button onclick="stampRandomOnCanvas('blue')" class="py-1 rounded-xl bg-[#E3E9FF] border border-[#2B2623] font-hand text-sm font-bold text-[#0022CC]">
+                + Stamp Blue
+              </button>
+              <button onclick="stampRandomOnCanvas('heart')" class="py-1 rounded-xl bg-[#FFF0F0] border border-[#2B2623] font-hand text-sm font-bold text-[#E51937]">
+                + Stamp ❤️
+              </button>
+            </div>
+          </div>
+
+          <button onclick="goToScene(4)"
+            class="doodle-btn w-full py-3.5 px-5 rounded-2xl bg-[#D81B8A] text-white font-hand text-2xl font-bold flex items-center justify-center gap-2">
+            <span>Next: Coke Fizz Shaker 🥤 ▶</span>
+          </button>
+        </div>
+      `;
+
+      setupDoodleCanvas();
+    }
+
+    function setBrush(color, btn) {
+      brushColor = color;
+      playPop(540);
+      document.querySelectorAll(".brush-swatch").forEach(el => el.classList.remove("scale-110"));
+      if (btn) btn.classList.add("scale-110");
+    }
+
+    function setupDoodleCanvas() {
+      const canvas = document.getElementById("doodle-canvas");
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = Math.max(235, rect.height);
+
+      drawBaseDoodleScene(canvas);
+
+      const ctx = canvas.getContext("2d");
+      let lastX = 0;
+      let lastY = 0;
+
+      function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        const touch = e.touches ? e.touches[0] : e;
+        return {
+          x: touch.clientX - r.left,
+          y: touch.clientY - r.top
+        };
+      }
+
+      function startDraw(e) {
+        e.preventDefault();
+        isDrawing = true;
+        const pos = getPos(e);
+        lastX = pos.x;
+        lastY = pos.y;
+        playPop(610);
+      }
+
+      function moveDraw(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.strokeStyle = brushColor;
+        ctx.lineWidth = 6.5;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        lastX = pos.x;
+        lastY = pos.y;
+      }
+
+      function endDraw() {
+        isDrawing = false;
+      }
+
+      canvas.addEventListener("mousedown", startDraw);
+      canvas.addEventListener("mousemove", moveDraw);
+      window.addEventListener("mouseup", endDraw);
+
+      canvas.addEventListener("touchstart", startDraw, { passive: false });
+      canvas.addEventListener("touchmove", moveDraw, { passive: false });
+      canvas.addEventListener("touchend", endDraw);
+    }
+
+    function drawMiniStick(ctx, x, y, color, scale = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 5;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.arc(0, -32, 11, 0, Math.PI * 2);
+      ctx.moveTo(0, -21); ctx.lineTo(0, 8);
+      ctx.moveTo(0, -14); ctx.lineTo(-14, -24);
+      ctx.moveTo(0, -14); ctx.lineTo(14, -24);
+      ctx.moveTo(0, 8); ctx.lineTo(-9, 28);
+      ctx.moveTo(0, 8); ctx.lineTo(9, 28);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function stampRandomOnCanvas(type) {
+      const canvas = document.getElementById("doodle-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const x = 45 + Math.random() * (canvas.width - 90);
+      const y = 45 + Math.random() * (canvas.height - 90);
+
+      if (type === "pink") {
+        playPop(620);
+        drawMiniStick(ctx, x, y, "#D81B8A", 0.85);
+      } else if (type === "blue") {
+        playPop(440);
+        drawMiniStick(ctx, x, y, "#0022CC", 0.92);
+      } else {
+        playCelebrationChime();
+        const hearts = ["❤️", "💗", "💙", "💛", "💜"];
+        ctx.font = "28px serif";
+        ctx.textAlign = "center";
+        ctx.fillText(hearts[Math.floor(Math.random() * hearts.length)], x, y);
+      }
+    }
+
+    function drawBaseDoodleScene(canvas) {
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.fillStyle = "#E5D8C1";
+      ctx.fillRect(0, 0, w, h);
+
+      // Pink & Blue cheering in bottom corners
+      drawMiniStick(ctx, 42, h - 38, "#D81B8A", 0.95);
+      drawMiniStick(ctx, w - 42, h - 42, "#0022CC", 1.05);
+
+      ctx.fillStyle = "#7D7162";
+      ctx.font = "bold 16px 'Patrick Hand', cursive";
+      ctx.textAlign = "center";
+      ctx.fillText("finger paint & stamp right here ✨", w / 2, 24);
+    }
+
+    function resetDoodleCanvas() {
+      playBonk();
+      const canvas = document.getElementById("doodle-canvas");
+      if (canvas) drawBaseDoodleScene(canvas);
+    }
+
+    /* ==========================================================================
+       FRAME 05: COKE FIZZ SHAKER & SECRET BUBBLE PLAYGROUND
+       ========================================================================== */
+    let cokeFizzPressure = 0;
+    let fizzBurstTriggered = false;
+
+    const SECRET_BUBBLES = [
+      { text: "coke > water", bg: "#FFE3E8", color: "#E51937" },
+      { text: "still my #1", bg: "#FCE4F1", color: "#D81B8A" },
+      { text: "zero braincells", bg: "#E3E9FF", color: "#0022CC" },
+      { text: "2,558 days", bg: "#FFF4CC", color: "#2B2623" },
+      { text: "dark humor twin", bg: "#E8F5E9", color: "#1E6F3A" },
+      { text: "new spot soon?", bg: "#F3E5F5", color: "#6A1B9A" }
+    ];
+
+    function renderScene5CokeFizzShaker() {
+      fizzBurstTriggered = false;
+      sceneIndicator.textContent = "Frame 05 • Fizz Lab";
+      stageContainer.innerHTML = `
+        <div class="flex-1 flex flex-col justify-between">
+          <div class="text-center mb-1">
+            <h2 class="font-hand text-2xl font-bold text-[#2B2623]">
+              Coke Fizz Shaker &amp; Bubble Machine 🥤
+            </h2>
+            <p class="text-xs text-[#5A524C]">
+              Shake or tap the can to 100% fizz, then pop the floating bubbles!
+            </p>
+          </div>
+
+          <!-- Fizz Meter -->
+          <div class="bg-[#FFFDF8] border-2 border-[#2B2623] rounded-2xl px-3 py-2 mb-2">
+            <div class="flex items-center justify-between text-xs font-bold mb-1">
+              <span>Carbonation Pressure</span>
+              <span id="fizz-pct" class="text-[#E51937]">${cokeFizzPressure}%</span>
+            </div>
+            <div class="w-full h-3 bg-[#E5D8C1] rounded-full border border-[#2B2623] overflow-hidden">
+              <div id="fizz-bar" class="h-full bg-[#E51937] transition-all duration-150" style="width:${cokeFizzPressure}%;"></div>
+            </div>
+          </div>
+
+          <!-- Interactive Playground Stage -->
+          <div id="fizz-playground" class="stage-box flex-1 min-h-[245px] relative flex flex-col items-center justify-center p-3 touch-none">
+            <button id="coke-shaker-btn" onclick="shakeCokeCan(18, event)"
+              class="relative z-10 flex flex-col items-center justify-center p-2 rounded-3xl active:scale-95 transition-transform">
+              <svg width="86" height="126" viewBox="0 0 86 126" aria-label="Shakeable Coke Can">
+                <rect x="11" y="12" width="64" height="102" rx="14" fill="#E51937" stroke="#2B2623" stroke-width="4"/>
+                <rect x="18" y="4" width="50" height="10" rx="5" fill="#D0D5DD" stroke="#2B2623" stroke-width="3"/>
+                <path d="M16 64 Q43 44 70 64" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <circle cx="30" cy="34" r="3.5" fill="#FFFFFF" opacity="0.8"/>
+                <circle cx="58" cy="40" r="2.5" fill="#FFFFFF" opacity="0.7"/>
+                <text x="43" y="92" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="22" font-weight="bold" fill="#FFFFFF">COKE</text>
+              </svg>
+              <span class="mt-1 px-3 py-0.5 rounded-full bg-[#FFFDF8] border-2 border-[#2B2623] font-hand text-base font-bold text-[#2B2623]">
+                TAP / SHAKE ME!
+              </span>
+            </button>
+            <div id="fizz-bubble-layer" class="absolute inset-0 pointer-events-none"></div>
+          </div>
+
+          <div class="mt-2.5 grid grid-cols-2 gap-2">
+            <button onclick="spawnSecretBubbles()"
+              class="doodle-btn py-3 px-3 rounded-2xl bg-[#F2C94C] text-[#2B2623] font-hand text-xl font-bold">
+              Pop Bubbles 🫧
+            </button>
+            <button onclick="goToScene(5)"
+              class="doodle-btn py-3 px-3 rounded-2xl bg-[#0022CC] text-white font-hand text-xl font-bold">
+              Next: Rescue Game 🛟 ▶
+            </button>
+          </div>
+        </div>
+      `;
+
+      const playground = document.getElementById("fizz-playground");
+      let lastTouchX = null;
+      let lastTouchY = null;
+      if (playground) {
+        playground.addEventListener("touchmove", (e) => {
+          const t = e.touches[0];
+          if (lastTouchX !== null) {
+            const dist = Math.hypot(t.clientX - lastTouchX, t.clientY - lastTouchY);
+            if (dist > 26) {
+              shakeCokeCan(12, { clientX: t.clientX, clientY: t.clientY });
+              lastTouchX = t.clientX;
+              lastTouchY = t.clientY;
+            }
+          } else {
+            lastTouchX = t.clientX;
+            lastTouchY = t.clientY;
+          }
+        }, { passive: true });
+        playground.addEventListener("touchend", () => {
+          lastTouchX = null;
+          lastTouchY = null;
+        });
+      }
+
+      if (cokeFizzPressure >= 100) {
+        spawnSecretBubbles();
+      }
+    }
+
+    function shakeCokeCan(amount = 18, ev = null) {
+      cokeFizzPressure = Math.min(100, cokeFizzPressure + amount);
+      const pctEl = document.getElementById("fizz-pct");
+      const barEl = document.getElementById("fizz-bar");
+      const btnEl = document.getElementById("coke-shaker-btn");
+
+      if (pctEl) pctEl.textContent = `${cokeFizzPressure}%`;
+      if (barEl) barEl.style.width = `${cokeFizzPressure}%`;
+
+      if (btnEl) {
+        btnEl.classList.remove("coke-shake-anim");
+        void btnEl.offsetWidth;
+        btnEl.classList.add("coke-shake-anim");
+        setTimeout(() => btnEl.classList.remove("coke-shake-anim"), 260);
+      }
+
+      playPop(460 + cokeFizzPressure * 4);
+      const cx = ev && ev.clientX ? ev.clientX : window.innerWidth / 2;
+      const cy = ev && ev.clientY ? ev.clientY : window.innerHeight * 0.48;
+      spawnDoodleBurst(cx, cy, 4, "🫧");
+
+      if (cokeFizzPressure >= 100 && !fizzBurstTriggered) {
+        fizzBurstTriggered = true;
+        playClinkFizz();
+        spawnDoodleBurst(cx, cy, 22, "🥤");
+        spawnSecretBubbles();
+      }
+    }
+
+    function spawnSecretBubbles() {
+      const layer = document.getElementById("fizz-bubble-layer");
+      if (!layer) return;
+      layer.innerHTML = "";
+      playPop(720);
+
+      const slots = [
+        { left: "6%", top: "10%" },
+        { left: "58%", top: "8%" },
+        { left: "4%", top: "58%" },
+        { left: "62%", top: "56%" },
+        { left: "26%", top: "4%" },
+        { left: "30%", top: "76%" }
+      ];
+
+      SECRET_BUBBLES.forEach((b, i) => {
+        const slot = slots[i % slots.length];
+        const btn = document.createElement("button");
+        btn.className = "fizz-bubble-btn pointer-events-auto px-3 py-1.5 rounded-full text-sm speech-pop";
+        btn.style.left = slot.left;
+        btn.style.top = slot.top;
+        btn.style.backgroundColor = b.bg;
+        btn.style.color = b.color;
+        btn.textContent = b.text;
+        btn.onclick = (e) => {
+          playCelebrationChime();
+          spawnDoodleBurst(e.clientX, e.clientY, 8, "💗");
+          btn.textContent = "POPPED ❤️";
+          setTimeout(() => btn.remove(), 350);
+        };
+        layer.appendChild(btn);
+      });
+    }
+
+    /* ==========================================================================
+       FRAME 06: 2-STAGE RESCUE MISSION (PINK SAVES BLUE, BLUE SAVES PINK, HUG)
+       ========================================================================== */
+    let rescueStage = 1; // 1 = Pink rescues Blue, 2 = Blue rescues Pink, 3 = Hug & I LOVE YOU
+    let rescueProgress = 0;
+
+    function renderScene6RescueMission() {
+      rescueStage = 1;
+      rescueProgress = 0;
+      sceneIndicator.textContent = "Frame 06 • Rescue";
+
+      stageContainer.innerHTML = `
+        <div class="flex-1 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 bg-[#FFFDF8] border-2 border-[#2B2623] rounded-2xl px-3 py-2 mb-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase text-[#6E655F] block">Mission Stage</span>
+              <span id="rescue-stage-label" class="font-hand text-xl font-bold text-[#D81B8A]">
+                1/2: Pink Saves Blue
+              </span>
+            </div>
+            <div class="text-right">
+              <span class="text-[11px] font-bold uppercase text-[#6E655F] block">Cage Break</span>
+              <span id="rescue-pct" class="font-hand text-xl font-bold text-[#0022CC]">0%</span>
+            </div>
+          </div>
+
+          <div class="stage-box flex-1 min-h-[265px] relative touch-none">
+            <canvas id="rescue-canvas" class="w-full h-full block"></canvas>
+
+            <!-- Hug & I LOVE YOU Finale Overlay -->
+            <div id="rescue-hug-overlay" class="hidden absolute inset-0 bg-[#EFE6D5]/95 flex flex-col items-center justify-center p-4 text-center">
+              <div class="flex items-center justify-center gap-2 mb-1">
+                <span class="px-3 py-1 rounded-2xl bg-[#FCE4F1] border-2 border-[#D81B8A] font-hand text-2xl font-bold text-[#D81B8A] speech-pop">
+                  I LOVE YOU 💗
+                </span>
+                <span class="px-3 py-1 rounded-2xl bg-[#E3E9FF] border-2 border-[#0022CC] font-hand text-2xl font-bold text-[#0022CC] speech-pop">
+                  I LOVE YOU 💙
+                </span>
+              </div>
+              <svg viewBox="0 0 240 130" class="w-56 h-auto my-1">
+                <rect x="0" y="0" width="240" height="130" rx="12" fill="#E5D8C1"/>
+                <!-- Tight Hug: Pink & Blue overlapping in the center -->
+                <g stroke="#D81B8A" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                  <circle cx="106" cy="44" r="18"/>
+                  <line x1="106" y1="62" x2="106" y2="102"/>
+                  <path d="M106 72 Q128 80 138 78"/>
+                  <path d="M106 102 L94 124"/>
+                  <path d="M106 102 L114 124"/>
+                </g>
+                <g stroke="#0022CC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                  <circle cx="134" cy="40" r="19"/>
+                  <line x1="134" y1="59" x2="134" y2="102"/>
+                  <path d="M134 70 Q112 80 102 78"/>
+                  <path d="M134 102 L124 124"/>
+                  <path d="M134 102 L144 124"/>
+                </g>
+                <text x="120" y="22" text-anchor="middle" font-size="20">❤️</text>
+              </svg>
+              <p class="font-hand text-xl font-bold text-[#2B2623]">
+                Both rescued! Zero chaos can stop us.
+              </p>
+            </div>
+          </div>
+
+          <!-- Touch Steer + Smash Controls -->
+          <div id="rescue-controls" class="mt-2.5 grid grid-cols-3 gap-2">
+            <button onpointerdown="setRescueDir(-1)" onpointerup="setRescueDir(0)" onpointerleave="setRescueDir(0)"
+              class="doodle-btn py-3 rounded-2xl bg-[#FFFDF8] font-hand text-xl font-bold">
+              ← Left
+            </button>
+            <button onclick="smashRescueCage()"
+              class="doodle-btn py-3 rounded-2xl bg-[#F2C94C] text-[#2B2623] font-hand text-xl font-bold">
+              SMASH 🔨
+            </button>
+            <button onpointerdown="setRescueDir(1)" onpointerup="setRescueDir(0)" onpointerleave="setRescueDir(0)"
+              class="doodle-btn py-3 rounded-2xl bg-[#FFFDF8] font-hand text-xl font-bold">
+              Right →
+            </button>
+          </div>
+        </div>
+      `;
+
+      startRescueLoop();
+    }
+
+    let rescueDirInput = 0;
+    function setRescueDir(dir) {
+      rescueDirInput = dir;
+    }
+
+    function smashRescueCage() {
+      if (rescueStage > 2) return;
+      rescueProgress = Math.min(100, rescueProgress + 22);
+      playPop(rescueStage === 1 ? 620 : 480);
+      spawnDoodleBurst(window.innerWidth / 2, window.innerHeight * 0.52, 6, rescueStage === 1 ? "💗" : "💙");
+      updateRescueHud();
+    }
+
+    function updateRescueHud() {
+      const lbl = document.getElementById("rescue-stage-label");
+      const pct = document.getElementById("rescue-pct");
+      if (lbl) {
+        lbl.textContent = rescueStage === 1
+          ? "1/2: Pink Saves Blue"
+          : rescueStage === 2
+          ? "2/2: Blue Saves Pink"
+          : "RESCUED! Hug Time ❤️";
+      }
+      if (pct) pct.textContent = `${Math.round(rescueProgress)}%`;
+    }
+
+    function startRescueLoop() {
+      stopActiveGame();
+      const canvas = document.getElementById("rescue-canvas");
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = Math.max(265, rect.height);
+      const ctx = canvas.getContext("2d");
+
+      let heroX = 48;
+      let heroY = canvas.height - 62;
+      let targetX = canvas.width - 68;
+      let targetY = canvas.height - 62;
+      let hazards = [
+        { x: canvas.width * 0.5, y: 30, vy: 115, label: "3AM" },
+        { x: canvas.width * 0.32, y: -60, vy: 140, label: "MID" }
+      ];
+      let lastTime = performance.now();
+
+      function steerTo(clientX) {
+        const r = canvas.getBoundingClientRect();
+        const x = clientX - r.left;
+        heroX = Math.max(26, Math.min(canvas.width - 26, x));
+      }
+
+      canvas.ontouchstart = (e) => { e.preventDefault(); steerTo(e.touches[0].clientX); };
+      canvas.ontouchmove = (e) => { e.preventDefault(); steerTo(e.touches[0].clientX); };
+
+      function loop(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        if (rescueStage <= 2) {
+          heroX += rescueDirInput * 210 * dt;
+          heroX = Math.max(26, Math.min(canvas.width - 26, heroX));
+
+          // Move hazards & check collision
+          hazards.forEach(h => {
+            h.y += h.vy * dt;
+            if (h.y > canvas.height + 20) {
+              h.y = -20;
+              h.x = 35 + Math.random() * (canvas.width - 70);
+            }
+            if (Math.hypot(h.x - heroX, h.y - heroY) < 30) {
+              rescueProgress = Math.max(0, rescueProgress - 12);
+              h.y = -30;
+              playBonk();
+              updateRescueHud();
+            }
+          });
+
+          // Getting close to the trapped partner builds rescue progress
+          if (Math.abs(heroX - targetX) < 58) {
+            rescueProgress = Math.min(100, rescueProgress + 38 * dt);
+            updateRescueHud();
+          }
+
+          if (rescueProgress >= 100) {
+            if (rescueStage === 1) {
+              rescueStage = 2;
+              rescueProgress = 0;
+              heroX = canvas.width - 48;
+              targetX = 68;
+              playCelebrationChime();
+              updateRescueHud();
+            } else {
+              rescueStage = 3;
+              playCelebrationChime();
+              spawnDoodleBurst(window.innerWidth / 2, window.innerHeight * 0.45, 24);
+              updateRescueHud();
+
+              const overlay = document.getElementById("rescue-hug-overlay");
+              if (overlay) overlay.classList.remove("hidden");
+
+              const ctrl = document.getElementById("rescue-controls");
+              if (ctrl) {
+                ctrl.className = "mt-2.5";
+                ctrl.innerHTML = `
+                  <button onclick="goToScene(6)"
+                    class="doodle-btn w-full py-3.5 rounded-2xl bg-[#D81B8A] text-white font-hand text-2xl font-bold">
+                    Read Frame 07: Anniversary Note 💌 ▶
+                  </button>
+                `;
+              }
+              return;
+            }
+          }
+        }
+
+        // Draw stage
+        ctx.fillStyle = "#E5D8C1";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Floor
+        ctx.fillStyle = "#D9C9AE";
+        ctx.fillRect(0, canvas.height - 34, canvas.width, 34);
+
+        // Draw tangled cage around trapped partner
+        const cageColor = rescueStage === 1 ? "#0022CC" : "#D81B8A";
+        const trapLabel = rescueStage === 1 ? "3 AM CHAOS CAGE" : "MID SPOT CAGE";
+        ctx.strokeStyle = "#2B2623";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(targetX - 30, targetY - 66, 60, 74);
+        ctx.fillStyle = "#2B2623";
+        ctx.font = "bold 12px 'Patrick Hand', cursive";
+        ctx.textAlign = "center";
+        ctx.fillText(trapLabel, targetX, targetY - 74);
+
+        // Trapped stick figure
+        drawMiniStick(ctx, targetX, targetY, cageColor, 0.95);
+
+        // Active rescuer stick figure
+        const heroColor = rescueStage === 1 ? "#D81B8A" : "#0022CC";
+        drawMiniStick(ctx, heroX, heroY, heroColor, 1.02);
+
+        // Falling hazards
+        hazards.forEach(h => {
+          ctx.fillStyle = "#5A524C";
+          ctx.beginPath();
+          ctx.arc(h.x, h.y, 16, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#FFFDF8";
+          ctx.font = "bold 11px 'Patrick Hand', cursive";
+          ctx.textAlign = "center";
+          ctx.fillText(h.label, h.x, h.y + 4);
+        });
+
+        gameAnimId = requestAnimationFrame(loop);
+      }
+
+      gameAnimId = requestAnimationFrame(loop);
+    }
+
+    /* ==========================================================================
+       FRAME 07: DAY 2,558 FINALE & THE EXACT VERBATIM UNEDITED LETTER
+       (Zero edits to wording/punctuation/emojis; NOOR FATIMA -> NEEOOR)
+       ========================================================================== */
+    const VERBATIM_LETTER = `WELL WELLL WELLLLLLL!!!
+THIS IS THE MOST AWAITED TIME OF THE WHOLEEE YEARRRRR
+AND I CAN'T WAIT TO WISH YOU
+OUR
+7TH ANNIVERSARY!!!!! ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
+HAPPYYY!!!!!!💙💙💙 
+SEVENTH!!!!! 💛💛💛
+ANNIVERSARY!!!!! 💚💚💚
+NOOOOOOORRR!!!!! 💜💜💜 
+HAPPY!!!!! 💙💙💙
+EIGHTY FOURTH!!!!! 💛💛💛
+MONTHSARY!!!!! 💚💚💚
+NOOOOOOORRR!!!!! 💜💜💜 
+HAPPYYY!!!!!!💙💙💙
+TWO THOUSAND FIVE HUNDRED AND FIFTY EIGHT DAYS!!! 💛💛💛 
+NOOOOOOORRR!!!!! 💜💜💜 
+I CAN'T TELL YOU HOW HAPPY I AM TODAY TO FINALLY BE ABLE TO SAY THAT WE'VE SPEND 7 FUCKING YEARS TOGETHER, LIKE JUST WAIT A MOMENT AND REALIZE IT'S BEEN WHOLE 7 YEARSSS OF US, LIKE 1 YEAR, 2, YEAR, 3 YEAR, 4 YEAR, 5 YEAR, 6 YEAR, 7 YEARRRRRRRRRRRRRR..... 
+I AM SO HAPPY TO BE YOUR MAN AND I AM SO HAPPY TO BE YOURS, AND I COULDN'T BE MORE HAPPIER THAN THIS THAT ALL THESE YEARS I SPENT WITH YOU, IT'S BEEN A GLORIOUS RIDE, LIKE I CAN'T REALLY DEFINE MY HAPPINESS WHEN I'M TYPING THIS BUT IT REALLY DOES FEEL LIKE AN ACCOMPLISHMENT TO ME, LIKE I'VE ACCOMPLISHED SOMETHING IN LIFE, LIKE I'VE COMPLETED A MILESTONE AND IT FEELS LIKE HOME, I FEEL REALLY GOOD ABOUT IT. I AM SO SO SO HAPPY AS I AM TYPING THIS FOR YOU AND I REALLY WISH YOU COULD SEE MY FACE RIGHT NOW AND HOW HAPPY I LOOK WHILE TYPING THIS, LIKE WE CAN PROUDLY SAY THAT IT'S BEEN 7 YEARS SINCE WE GOT TOGETHER WOAHHHH HOW COOL THAT IS RIGHT? HOW COOL IT SOUNDS THAT WE GOT TOGETHER 7 YEARS AGO AND THAT WE'RE STILL TOGETHER AND WE'LL ALWAYS BE TOGETHER FUCKERSSSSSS HAHAHAHAHAHAHHAHAHABAAHABAB
+BCS WE'VE OUR WHOLE LIFE TOGETHER, WE'LL BE TOGETHER TILL THE END OF THE TIME, IT GENUINELY FEELS SO GOOD AND SO BLESSED THAT I GOT TO SPENT ALL THESE YEARS, DAYS, MONTHS, SECONDS AND MINUTES WITH YOU, WITH THIS ABSOLUTELY GORGEOUS LADY, A GIRL THAT LOOKS SO GORGEOUS AND BEAUTIFUL AND ADORABLE. I REFUSE TO BELIEVE THAT THERE'S SOMEONE ELSE LIKE YOU IN THIS WHOLE UNIVERSE, THERE'S NO ONE LIKE YOU, NOPE, NOT A SINGLE PERSON, NOT ONE. I JUST CAN'T BELIEVE IT THAT YOU'RE MINE, AND I AM YOURS AND HOW LUCKY THAT MOMENT WAS WHEN I REALIZED THAT YOU'RE MINE, SOOO LUCKY SO DAMN LUCKY, AND I CAN'T THANK ENOUGH THAT YOU'RE MINE, YOU'RE SO UNIQUE, SO DIFFERENT AND SO BEAUTIFULLY MADE, FROM YOUR SOUL TO YOUR BEAUTY, EVERYTHING IS SO UNIQUE AND DIFFERENT FROM OTHERS AND SO BEAUTIFUL IN ITS OWN WAY. I REALLY LOVE YOU ALOT NOOR, THANK YOU FOR COMING INTO MY LIFE AND MAKING IT SO DAMN BEAUTIFUL. THANK YOU FOR ALWAYS STICKING BY MY SIDE AND FOR ALWAYS BELIEVING IN ME AND TRUSTING ME, I THINK THAT'S ALL A MAN NEEDS IN HIS LIFE TO BE WITH SOMEONE WHO CSN LISTEN TO HIM, WHO BELIEVES IN HIM, WHO TRUSTS HIM, SOMEONE HE CAN RELY ON, SOMEONE HE CSN TRUST WITH HIS EYES CLOSED, SOMEONE WHO HE'S WILLING TO GIVING ALL HIS LIFE FOR, A GIRL WHO CAN UNDERSTAND HIM, WHO CAN HANDLE THE CHAOS INSIDE HIM AND I AM LUCKY TO HAVE YOU, BCS YOU UNDERSTAND ME SO WELL, YOU TAKE CARE OF ME, MAKE SURE THAT I AM OKAY, AND THAT'S MORE THAN ENOUGH FOR ME, I CAN SPEND MY WHOLE LIFE IN PEACE KNOWING I'VE SOMEONE WHO TRUSTS ME, WHO'S THERE FOR ME, BECAUSE YOU'RE MY SAFE SPACE AND YOU'RE MY BEST FRIEND AND A FRIEND WHO I CAN INDEED TRUST WITH HIS EYES CLOSED. YOU GIVE ME a REASON TO WORK HARD FOR A BETTER FUTURE, TO KEEP PUSHING IN LIFE, TO CONTINUE WORKING, TO KEEP GRINDING AND TO KEEP RUNNING TOWARDS THE END, AND THAT'S A REAL MOTIVATION FOR ME, YOU MOTIVATE ME TO BE A BETTER VERSION OF MYSELF SO THAT I CAN BUILD A FUTURE THAT'S BETTER FOR BOTH OF US, YOU HELP ME IN WAYS I BET YOU DON'T EVEN KNOW IT, BCS WHAT I NEED IS JUST SOMEONE TO LISTEN AND SOMEONE WHO CAN UNDERSTAND ME OR SOMEONE WHO CAN JUST SIT WITH ME EVEN IF THERE'S NOTHING TO SAY AND I KNOW YOU'RE THAT PERSON, I KNOW YOU'RE THAT GIRL FOR ME, I KNOW YOU'D SIT WITH ME FOR HOURS EVEN IF THERE'S NOTHING TO TALK ABOUT, AND THAT'S SO BEAUTIFUL BCS I KNOW YOU'RE THERE WITH ME IN MY HAPPY MOMENTS BUT MOST OF ALL I KNOW YOU'RE IN MY SAD MOMENTS TOO, IN THE MOMENTS WHEN I KNOW NO ONE IS THERE FOR ME I KNOW YOU'D BE THERE, I KNOW YOU'D BE WAITING FOR ME, I KNOW YOU'RE ALWAYS WITH ME, AND THAT FEELING ALONE ITSELF IS SO PURE AND BEAUTIFUL. I LOVE IT. THANK YOU FOR DEVELOPING THAT FEELING IN ME, THANK YOU FOR BEING THERE WITH ME SO MUCH THAT I GET TO EXPERIENCE THAT FEELING AND TO KNOW THAT SOMETHING LIKE THIS BEAUTIFUL CAN EXIST, I LOVE YOU SO MUCH NOOR, I FEEL LIKE I HAVE TO KEEP REMINDING YOU IN THIS PARAGRAPH TO LET YOU KNOW THAT I REALLY DO LOVE YOU SO MUCH AND THAT YOU'RE A VERY SPECIAL HUMAN BEING TO ME AND I REALLY DO CARE A LOT ABOUT YOU, YOU'VE TO UNDERSTAND THAT MY LOVE FOR YOU IS SO PURE AND SO GENUINE THAT WHEN I HEAR OR READ THE WORD LOVE LITERALLY YOU COME INTO MY MIND, I LOVE EVERYTHING ABOUT YOU, A TO Z YOU'RE SO LOVABLE, AND I CAN SAY IT FROM THE BOTTOM OF MY HEART THAT YOU'RE MY PEACE, YOU BRING PEACE TO ME, YOU'RE THE PERSON WHO LOVES ME FOR WHO I AM AND I LOVE YOU FOR WHO YOU ARE, WE BOTH DON'T HAVE TO PUT ON A MASK AND PRETEND ANYTHING, WE CAN BE JUST RAW AND NATURAL WITH EACH OTHER AND THAT'S SO BEAUTIFUL AND SO UNIQUE ABOUT US, WE CAN SHARE ANYTHING WITH EACH OTHER AND WE CAN TELL EACH OTHER EVERYTHING WE'VE IN OUR MIND AND I THINK THAT IS BECAUSE WE BOTH KNOW THAT THE OTHER PERSON WON'T JUDGE, BCS WE'RE ALWAYS SO CONSIDERATE ABOUT EACH OTHER'S FEELING THAT WE CAN DISCUSS ANYTHING WITHOUT HARMING IT. I LOVE THIS CUTE AND SWEET NATURE OF YOURS WHEN YOU CARE ABOUT PEOPLE AND PAY ATTENTION TO LITTLE DETAILS THAT MOST PEOPLE COMPLETELY MISS AND WATCHING HOW GENTLE REAL AND THOUGHTFUL YOU ARE MAKES ME WANT TO SHOW UP BETTER FOR YOU EVERY SINGLE DAY YOU PUSH ME WITHOUT EVEN TRYING OR KNOWINGLY TO PUSH ME, JUST KNOWING YOU’RE THERE CHEERING ME ON, TRUSTING ME, AND BEING WITH ME THROUGH ALL THE UPS AND DOWNS MAKES IT. ALL WORTH IT. AND EVEN WHEN THINGS GET MESSY OR STRESSFUL OR I’M BEING STUBBORN OR LOST IN MY OWN HEAD, YOU DON’T WALK AWAY OR MAKE ME FEEL SMALL FOR IT, YOU STAY BY MY SIDE AN YOU LISTEN, YOU GET IT, AND YOU MAKE ME FEEL SAFE ENOUGH TO JUST BREATHE AND BE MYSELF BCS WITH YOU I CAN BE LOUD, QUIET, FUNNY (DEFINITELY ALOT MORE THAN YOU). TIRED, EXHAUSTED, HYPED UP, OR COMPLETELY OVERTHINKING, AND NONE OF IT CHANGES HOW WE ARE WITH EACH OTHER. THAT KIND OF COMFORT AND HONESTY AFTER SEVEN YEARS ISN’T NORMAL, IT’S RARE AND SO UNIQUE. ANDD WHEN I THINK ABOUT EVERYTHING WE STILL HAVEN’T DONE YET, THAT’S WHAT GETS ME EVEN MOTE EXCITED AND FULLLL PUMPED LOKE ALL THE TRIPS WE HAVEN’T TAKEN, THE RANDOM LATE NIGHT DRIVES, THE QUIET MORNINGS, THE STUPID INSIDE JOKES WE ARE YET TO DEVELOP , AND WATCHING EACH OTHER GROW OLD TOGETHER, GOING ON WALKS, WALKING TOGETHER, GOING TO GYM TOGETHER, DOING EVERYDAY ACTIVITY TOGETHER, ANNOYING YOU WITH MORE EFFECTIVE WAYS, MAKING EACH OTHER HAPPY, TOUCHING EACH OTHER AND JUST BEING EACH OTHER 24/7 WILL BE SO AWESOME, LIKE JUST THINK YOU'RE INFRONT OF MY EYES ALL THE TIME, WE DON'T HAVE TO MAKE PLANS OR ANYTHING TO MEET FOR A VERY LIMITED TIME AND THEN GOING TO DIFFERENT HOMES THEN OUR HOME WILL BE ONE, WE WON'T HAVE ANY TIME RESTRICTIONS, WE CAN GO OUT AS EARLY AS 10 AM AND AS LATE AS 5 AM, NO TIME LIMIT NOTHING AT ALL, WE CAN DO WHAT WE WANT WITHOUT WORRYING ABOUT ANYTHING AT ALL, OUR LIFE WILL BE SO FUN, WE'LL BE SO FUN TOGETHER, WE'LL DO EVERY ACTIVITY TOGETHER, I'LL SPOIL YOU SO MUCH AND YOU'LL LOVE IT AND I THINK IT'S SOMETHING VERY BEAUTIFUL KNOWING IT'S BEEN 7 YEARS LIKE WE'VE HAD SO MANY VERSIONS OF OURSELVES OVER THESE PAST SEVEN YEARS AND SO MANY CHANGES IN US, AND THE BEST PART IS WE GOT TO WATCH EACH OTHER GROW THROUGH ALL OF THEM AND WE GOT TO WATCH EVERY VERSION GROW AS WE WERE GROWING, ADAPTING NEW HABITS, CHANGING I HABITS, LEARNING NEW STUFF, LEARNING SKILLS, KNOWING ABOUT EACH OTHER'S SECRETS AND GROWING WITH EACH OTHER AND REMEMBER HOW WORRIED WE USED TO BE ABOUT HALF THE STUFF WE STRESS ABOUT NOW BACK THEN IT WAS JUST STAYING UP TILL LATE AT NIGHT TALKING ABOUT. EVEN WHEN THINGS GOT TOUGH OR LIFE GOT IN THE WAY, WE NEVER ACTUALLY LET GO, WE JUST FIGURED IT OUT, TALKED IT THROUGH, KEPT SHOWING UP FOR EACH OTHER, BEING THERE FOR EACH OTHER SUPPORTING EACH OTHER THROUGH THICK AND THIN, ALWAYS HAD EACH OTHER'S BACK, ALWAYS READY TO STEP UP FOR EACH OTHER, THIS ALL WAS THE PURE INDICATION THAT WE WERE MEANT TO BE, THIS IS DESTINED, THIS WHOLE THING IS DESTINED, WE ARE MADE FOR EACH OTHER, WE ARE FOR EACH OTHER TOGETHER WE ARE ONE SOLID UNIT THAT NO ONE CAN SEPARATE EVER AND THIS KNOWING EVERYTHING WE’VE ALREADY SURVIVED AND BUILT TOGETHER OVER THE PAST SEVEN YEARS MAKES ME 100% SURE THERE’S NOTHING AHEAD OF US WE CAN’T HANDLE, NOTHING AT ALL, THE BOND WE'VE NOW, THE TRUST WE'VE NOW, THE WILL WE'VE MORE IS STRONGER THAN EVER, BCS WE BOTH ARE FIRM AND WE BOTH ARE HAPPY WITH EACH OTHER AND SOOOOOOOOOO IN LOVE WITH EACH OTHER AND NOTHING ELSE MATTERS AT ALL, NOTHING MATTERS TO ME WHEN IT COMES TO YOU, YOU'RE ABOVE ALL, YOU'RE ABOVE EVERYTHING, YOU'RE ON TOP, YOU'LL WILL ALWAYS BE ON TOP YOU'RE THE NUMBER 1 FOR ME, I KNOW WHAT MY HEART WANTS AND NEEDS AND IT ONLY NEEDS YOU NOOR, IT ONLY NEED YOUR LOVE, CARE AND AFFECTION AND I AM READY TO GIVE UP ON THE WHOLE WORLD TO HAVE YOU IN MY LIFE, AND AGAIN I'M SO LUCKY THAT I HAVE YOU, AND THAT DURING ALL THESE 7 YEARS YOU'VE BEEN MINE ALWAYS, THERE'S NOTHING MUCH MORE COMFORTING THAN THIS LINE OR HAVING THIS FEELING THAT YOU BELONG TO ME AND I BELONG TO YOU AND NOW LET ME AGAIN TELL YOU HOW BEAUTIFUL YOU ARE, I KNOW I SAY THIS ALOT BUT PLEASE ALLOW ME TO ELABORATE SO YOU GET THIS THING INSIDE YOUR CUTE TINY HEAD BCS I REALLY GET AMAZED LOOKING AT YOU BCS HOW THE HOLY MOTHER OF A BEAUTIFUL UNIVERSE ARE YOU ACTUALLY THIS PRETTY AND BEAUTIFUL LIKE WHETHER YOU'RE ALL DRESSED UP OR JUST SITTING THERE IN RANDOM HOME CLOTHES, YOU STILL LOOK LIKE THE PRETTIEST GIRL I'VE EVER SEEN IN MY LIFE, AND I AM SAYING THIS NO EXAGGERATION AT ALL BCS THAT'S GENUINELY HOW I FEEL. YOUR EYES, YOUR SMILE, LITERALLY EVERY SINGLE FEATURE ON YOUR FACE IS JUST SO OUT OF HIS WORLD , AND WHEN YOU SMILE AT ME UGGHHH I FEEL LIKE THE WHOLE WORLD IS STOPPED, JUST TO GET A GLIMPSE OF YOU SMILING AND YOUR SMILE ALONE MAKES MY WORRIES AND STRESS GO AWAY AND FULLY DISAPPEARED NOW PLEASE ALLOW ME TO SCREAM AND TELL YOU THAT  HAIR IS SO GHANY AND BEAUTIFUL AND SMELLS SOOOOO GOOOOD, LIKE I LOVE WHEN YOU JUST LEAVE IT MESSY OR WHEN IT FALLS OVER YOUR FACE OR WHEN YOU TWIST IT UP INTO A QUICK PONY WITH RANDOM LOOSE STRANDSS AND IT’S SO LONG AND GORGEOUS AND EVERY TIME I SEE YOU SETTING  IT OR FIXING YOUR HAIR IS JUST SO UGHH VERY VERY GOOD, I REALLY REALLY DO LOVE YOUR HAIR SO MUCH, THEY'RE SO SHINY AND SO THICK AND SO LONG AND SO PRETTY, I JUST LOVE LOVE LOVE IT. AND NOW PLEASE LET ME SCREAM AND TELL YOU THAT YOUR BODY IS GENUINELY STUNNING, LIKE IN EVERY SINGLE WAY AND EVERYTHING ABOUT  IT, YOUR WHOLE BODY IS SO FEMININE, SOFT, AND BALANCED, IT'D LITERALLY PERFECT, YOU'VE THE MOST PERFECT BUILT EVER, LIKE CLOCKKKK IT GIRL, I COULD EAT YOU UP WHILE TELLING YOU HOW GORGEOUS YOU ARE, LIKE FROM HEAD TO TOE, YOU'RE SO FINE, YOUR NECK I COULD KISS IT FOR HOURS, YOUR HANDS YOUR CUTE LITTLE HANDS YOUR TINY TINY FINGERS YOUR TINY TINY PALM IN FRONT OF MY BIG HAND LOOKS SO CUTE AND ADORABLE LIKE WHENEVER YOU PUT YOUR HAND IN MINE AND YOUR FINGERS JUST DISAPPEAR INSIDE MY HAND I SWEAR IT’S THE BEST FEELING EVER, YOU'RE THIS CUTE TINY LITTLE BABY WITH SUPER ULTRA SEXIEST BODY, I JUST LOVE IT, YOU'RE PERFECT THE WAY YOU ARE, I PROMISE, THERE'S NOT A THING I WOULD CHANGE ABOUT YOU, YOU'RE PERFECTLY PERFECT IN EVERY SINGLE WAY, YOU'RE THE BEST HOW YOU LOOK, YOU LOOK SO SPARKLY SPARKLY ALL THE TIME!!! YOUR FACE, YOUR EYES, YOUR SMILE, YOUR VOICE THAT INSTANTLY CALMS ME  DOWN AND AT THE SAME TIME EXCITES ME SO MUCH, DOWN TO YOUR BODY, YOUR POSTURE, THE WAY YOU WALK, THE WAY YOU FIT RIGHT AGAINST ME WHEN I HUG YOU ITS LIKE A PUZZLE. I REALLY LOVE US, WHEN I THINK ABOUT US IT'S JUST GOOD THOUGHTS FILLED WITH LOVE AND HAPPINESS. I KNOW FOR SURE THAT OUR UPCOMING DAYS AND MONTHS AND YEARS ARE HAPPY HAPPY AND LOVE LOVE ONLY, WE'VE PASSED EVERY TEST, WE'VE PASSED EVERY HARDSHIPS, WE'VE PASSED EVERY SINGLE THING TO GET WHERE WE ARE NOW, AND THAT WASN'T EASY THAT REQUIRED ALOT OF PATIENCE, UNDERSTANDING, LOVE, CARE AND EVERYTHING BCS SURVIVE AND TO GIVE LOVE AND CARE FOR EACH OTHER AT THE SAME TIME ISN'T EASY, IT TESTED US, AND I AM SO GLAD WE ARE TOGETHER BCS THAT TELLS US THAT WE ARE MEANT TO BE AND THAT NOTHING CAN BREAK US, NOTHING CAN SEPARATE US IN ANY UNIVERSE, YOU AND ME ARE ALWAYS TOGETHER FOREVER. WE ARE MADE FOR EACH OTHER, AND WE WILL ALWAYS BE WITH EACH OTHER. I AM SO HAPPY TO BE WITH YOU NOOR, MY GORGEOUS BABY. THANK YOU FOR COMING INTO MY LIFE AND MAKING ME THE HAPPIEST MAN IN THE WHOLE UNIVERSE, I REALLY LOVE YOU ALOT. AND I PROMISE YOU TO MAKE YOU THE HAPPIEST GIRL IN THIS WHOLE UNIVERSE, THAT'S MY MISSION AND I ALWAYS COMPLETE MY MISSION. IT'S BEEN ONLY 7 YEARS, AND SO MUCH HAS HAPPENED AND SO MUCH WE'VE SEEN TOGETHER, AND IT'S ALWAYS FUN TO EXPERIENCE NEW THINGS WITH YOU AND IT'S SO WONDERFUL TO THINK THAT I'LL BE SPENDING MY REST OF LIFE WITH YOU, MY PRETTIEST GIRL!!!!
+NOW LET ME GO AHEAD AND WISH YOU THE HAPPPIESTTT 7TH YEAR ANNIVERSARY AGAIN!!!!💛💚💛💚💛💚
+NEEOOR, HAPPY 7TH YEAR ANNIVERSARY TO YOUUUUU, TOOO USSSSS, TOOO MEEEEEE AND I LOVED EVERY SECOND WITH YOU, THANK YOU FROM THE BOTTOM OF MY HEART!!! 💓💓💓💓💓💓💓💓💓💓💓💓💓💓💓💓💓💓💓💓💓💓💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💓💓💓💓💓💓💓💓💓💓💓💓💓💓💓💓💓💓💓💓
+💛💛💚💚💛💛💚💚💛💛💚💚💛💛💚💚🩵🩵💙💙💚💚💛💛🧡🧡🩷🩷❤️❤️🩶🩶🤍🤍💙💙🩵🩵💜💜🤎🤎💖💖💝💝💘💘❣️❣️💟💟💕💕💞💞💓💓💗💗❤️❤️🩷🩷🧡🧡🤍🤍💛💛💚💚💙💙🧡🧡🩵🩵💜💜🤎🤎💖💖💛💛💝💝💜💜💌💌`.replace("YOU GIVE ME a REASON", "YOU GIVE ME A REASON");
+
+    function renderScene7FinalLetter() {
+      sceneIndicator.textContent = "Frame 07 • Day 2,558";
+      playCelebrationChime();
+      spawnDoodleBurst(window.innerWidth / 2, window.innerHeight / 3, 18);
+
+      stageContainer.innerHTML = `
+        <div class="flex-1 flex flex-col justify-between">
+          <!-- Living Room Holding Hands Finale -->
+          <div class="stage-box">
+            <svg viewBox="0 0 400 260" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+              ${livingRoomBackgroundSVG()}
+
+              <!-- Handwritten "2,558 days ❤️" -->
+              <text x="165" y="42" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="25" font-weight="bold" fill="#2B2623">
+                2,558 days ❤️
+              </text>
+
+              <!-- Pink Stick Figure (Neeoor) holding Blue's hand -->
+              <g class="flipa-idle" stroke="#D81B8A" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <circle cx="136" cy="88" r="21"/>
+                <line x1="136" y1="109" x2="136" y2="168"/>
+                <path d="M136 116 Q116 142 118 166"/>
+                <path d="M136 118 Q162 126 178 122"/>
+                <path d="M136 168 L124 222"/>
+                <path d="M136 168 L146 224"/>
+              </g>
+
+              <!-- Blue Stick Figure (Rafey) holding Pink's hand -->
+              <g class="flipa-idle" stroke="#0022CC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <circle cx="204" cy="76" r="23"/>
+                <line x1="204" y1="99" x2="204" y2="165"/>
+                <path d="M204 108 Q186 122 178 122"/>
+                <path d="M204 108 Q222 138 220 164"/>
+                <path d="M204 165 L192 224"/>
+                <path d="M204 165 L214 226"/>
+              </g>
+
+              <!-- Floating Multicolor Hearts -->
+              <text x="169" y="106" font-family="Patrick Hand, cursive" font-size="22" fill="#E51937">♥</text>
+              <text x="102" y="64" font-size="16">💙</text>
+              <text x="234" y="62" font-size="16">💛</text>
+              <text x="148" y="64" font-size="15">💚</text>
+              <text x="188" y="54" font-size="15">💜</text>
+            </svg>
+          </div>
+
+          <div class="text-center my-2.5 space-y-1">
+            <h2 class="font-hand text-3xl font-bold text-[#2B2623]">
+              Happy 7th Anniversary, Neeoor ❤️
+            </h2>
+            <p class="text-xs text-[#5A524C]">
+              84 months • 2,558 days • Tap below to read my full note:
+            </p>
+          </div>
+
+          <button onclick="unfoldVerbatimLetter()"
+            class="doodle-btn w-full py-4 px-5 rounded-2xl bg-[#D81B8A] text-white font-hand text-2xl font-bold flex items-center justify-center gap-2">
+            <span>Tap to Read Your 7th Anniversary Note 💌</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function unfoldVerbatimLetter() {
+      playCelebrationChime();
+      spawnDoodleBurst(window.innerWidth / 2, window.innerHeight / 2, 22);
+
+      const formattedLines = VERBATIM_LETTER
+        .split("\n")
+        .map(line => `<p class="mb-2.5 whitespace-pre-wrap break-words">${escapeHtml(line)}</p>`)
+        .join("");
+
+      stageContainer.innerHTML = `
+        <div class="flex-1 flex flex-col justify-between overflow-hidden">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-hand text-2xl font-bold text-[#D81B8A]">For Neeoor ❤️</span>
+            <button onclick="renderScene7FinalLetter()" class="px-2.5 py-1 rounded-lg bg-[#E5D8C1] border border-[#2B2623] font-hand text-sm font-bold">
+              ← Back to Frame
+            </button>
+          </div>
+
+          <!-- Clean Scrollable Mobile Card with Exact Verbatim Text -->
+          <div class="letter-scroll selectable-text flex-1 max-h-[54dvh] sm:max-h-[430px] overflow-y-auto rounded-2xl bg-[#FFFDF8] border-2 border-[#2B2623] p-4 text-xs sm:text-sm font-semibold leading-relaxed text-[#231F20]">
+            ${formattedLines}
+          </div>
+
+          <div class="pt-2.5 grid grid-cols-2 gap-2">
+            <button onclick="spawnDoodleBurst(window.innerWidth/2, window.innerHeight/2, 24); playCelebrationChime();"
+              class="doodle-btn py-3 px-3 rounded-2xl bg-[#D81B8A] text-white font-hand text-xl font-bold flex items-center justify-center gap-1.5">
+              <span>Spam Hearts ❤️</span>
+            </button>
+            <button onclick="goToScene(0)"
+              class="doodle-btn py-3 px-3 rounded-2xl bg-[#E5D8C1] text-[#2B2623] font-hand text-xl font-bold flex items-center justify-center gap-1.5">
+              <span>Replay All ↺</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       4. HELPERS (Multicolor Heart & Doodle Particle Burst)
+       ========================================================================== */
+    function spawnDoodleBurst(x, y, count = 12, customEmoji = null) {
+      const items = customEmoji ? [customEmoji] : ["❤️", "💙", "💛", "💚", "💜", "💗", "🥤"];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "pop-particle text-xl";
+        el.textContent = items[i % items.length];
+        el.style.left = `${x + (Math.random() - 0.5) * 160}px`;
+        el.style.top = `${y + (Math.random() - 0.5) * 100}px`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1250);
+      }
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    window.onload = function () {
+      goToScene(0);
+    };
+  </script>
+</body>
+</html>
+```
